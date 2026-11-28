@@ -76,10 +76,10 @@ Dialog color-map-dialog 'Color map'
 		value_max = color_map.max()
 
 		event_x("area", "hui:draw", _on_draw)
-		event_x("area", "hui:mouse-move", func() _on_mouse_move(get_window()!.get_mouse_position(), get_window()!.get_mouse_delta()))
-		event_x("area", "hui:left-button-down", func() _on_left_button_down(get_window()!.get_mouse_position()))
-		event_x("area", "hui:left-button-up", func() _on_left_button_up(get_window()!.get_mouse_position()))
-		event_x("area", "hui:key-down", func() _on_key_down(get_window()!.get_key_code()))
+		event_x("area", "hui:mouse-move", func() _on_mouse_move(get_event().mouse_position, get_event().mouse_delta))
+		event_x("area", "hui:left-button-down", func() _on_left_button_down(get_event().mouse_position))
+		event_x("area", "hui:left-button-up", func() _on_left_button_up(get_event().mouse_position))
+		event_x("area", "hui:key-down", func() _on_key_down(get_event().key_code))
 		event_x("area", "hui:mouse-leave", func() hover = nil)
 		event("ok", on_ok)
 		event("cancel", request_destroy)
@@ -131,7 +131,7 @@ Dialog color-map-dialog 'Color map'
 
 
 	func mut _on_mouse_move(m: vec2, d: vec2)
-		if get_window()!.left_button()
+		if get_event().left_button
 			for s in selected
 				mouse_moved_since_click += len(d)
 				color_map.values[s] = value_min + (m.x - _area.x1) / _area.width() * (value_max - value_min)
@@ -146,7 +146,7 @@ Dialog color-map-dialog 'Color map'
 	func mut on_key_down(key: i32)
 		if key == hui.KEY_DELETE or key == hui.KEY_BACKSPACE
 			for s in selected
-				if get_window()!.left_button()
+				if get_event().left_button
 					color_map.colors.remove(s)
 					color_map.values.remove(s)
 					hover = nil

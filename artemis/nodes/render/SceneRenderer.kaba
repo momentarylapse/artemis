@@ -96,8 +96,8 @@ Panel x x padding=0
 
 	func mut on_cam_move_mouse_move()
 		for w in get_window()
-			let d = w.get_mouse_delta()
-			if w.left_button()
+			let d = get_event().mouse_delta
+			if get_event().left_button
 				if w.is_key_pressed(hui.KEY_SHIFT)
 					canvas.cam.move(vec3(0,0,d.y) / 800.0)
 				else
@@ -105,10 +105,9 @@ Panel x x padding=0
 
 
 	func mut on_cam_rotate_mouse_move()
-		for w in get_window()
-			let d = w.get_mouse_delta()
-			if w.left_button()
-				canvas.cam.rotate(Quaternion([d.y*0.003, d.x*0.003, 0]))
+		let d = get_event().mouse_delta
+		if get_event().left_button
+			canvas.cam.rotate(Quaternion([d.y*0.003, d.x*0.003, 0]))
 
 
 	func mut set_content_bounding_box(b: Box)

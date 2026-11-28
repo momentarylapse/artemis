@@ -7,6 +7,7 @@ use async.*
 use yrenderer.gfx
 use yrenderer
 use profiler.*
+use coding
 use .common.*
 use .graph.*
 use .ui.grapheditor.*
@@ -84,6 +85,8 @@ class extern ArtemisWindow extends hui.Window as obs.Node
 		super.__init__("artemis", 1024, 768)
 		set_maximized(true)
 		session := s
+		session.coding_session = new coding.CodingSession()
+
 		from_source("
 Window x 'x' padding=0
 	Overlay ? ''
@@ -126,7 +129,7 @@ Window x 'x' padding=0
 		graph_editor.out_error >> create_data_sink[string](func(s: string) session.error(s))
 		graph_editor.out_show_code_editor >> create_sink(func() set_visible("code-editor-panel", true))
 
-		code_editor = new CodeEditor(plugin_directory())
+		code_editor = new CodeEditor(session.coding_session, plugin_directory())
 		embed("code-editor-grid", 0, 0, code_editor)
 
 		code_editor.out_info >> create_data_sink[string](func(s: string) session.info(s))
@@ -264,6 +267,7 @@ class extern Session
 	var texture_manager: yrenderer.TextureManager*
 	var material_manager: yrenderer.MaterialManager*
 	var drawing_helper: DrawingHelper&
+	var coding_session: owned![coding.CodingSession]
 	var win: ArtemisWindow&
 #	var promise_started: promise[Session]
 	var promise_started: promise[void]

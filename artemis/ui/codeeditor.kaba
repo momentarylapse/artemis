@@ -1,15 +1,17 @@
 use os
 use obs
 use kaba
-use codeeditor
+use coding
+use coding.codeeditor as ce
 use ..common.*
 
 
-class CodeEditor extends codeeditor.CodeEditor
+class CodeEditor extends ce.CodeEditor
 	var package_dir: os.Path
 
 
-	func mut __init__(_package_dir: os.Path)
+	func mut __init__(coding_session: coding.CodingSession&, _package_dir: os.Path)
+		super.__init__(coding_session)
 		package_dir = _package_dir
 
 		set_visible("structure", false)

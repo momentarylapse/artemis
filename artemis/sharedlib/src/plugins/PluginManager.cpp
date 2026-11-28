@@ -50,8 +50,8 @@ Path PluginManager::directory() {
 
 
 void PluginManager::init() {
-	package = kaba::default_context->get_package("artemis");
-	//kaba::config.directory = directory();
+	package = kaba::default_context->get_package_by_name("artemis", "");
+	msg_write(package->directory.str());
 
 	import_kaba();
 	find_plugins();

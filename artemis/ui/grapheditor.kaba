@@ -161,16 +161,15 @@ Dialog x ''
 
 
 	func mut on_view_move_mouse_move()
-		for w in get_window()
-			let d = w.get_mouse_delta()
-			if w.left_button()
-				view_offset += d
-				request_redraw()
+		let e = get_event()
+		if e.left_button
+			view_offset += e.mouse_delta
+			request_redraw()
 
 
 	func mut on_mouse_move()
-		let d = get_window()!.get_mouse_delta()
-		let m = get_window()!.get_mouse_position()
+		let d = get_event().mouse_delta
+		let m = get_event().mouse_position
 		if mode == Mode.SELECTING
 			let r = Rect(to_screen(selection_start), m).canonical()
 			selected_nodes.clear()
@@ -188,7 +187,7 @@ Dialog x ''
 			moving_last_pos = cur_pos
 		else if mode == Mode.CREATING_NEW_CABLE
 			hover = get_hover(m)
-		else if get_window()!.left_button()
+		else if get_event().left_button
 			pass
 #>			if get_window()!.drag.active and get_window()!.drag.payload.match("add-node:*"))
 #>				hover = get_hover(m)
@@ -199,8 +198,8 @@ Dialog x ''
 
 
 	func mut on_mouse_wheel()
-		let d = get_window()!.get_scroll()
-		let m = get_window()!.get_mouse_position()
+		let d = get_event().scroll
+		let m = get_event().mouse_position
 		let mm = from_screen(m)
 		view_scale = clamp(view_scale * exp(0.03 * d.y), 0.5, 10.0)
 		view_offset -= to_screen(mm) - m
@@ -215,7 +214,7 @@ Dialog x ''
 
 
 	func mut on_left_button_down()
-		let m = get_window()!.get_mouse_position()
+		let m = get_event().mouse_position
 		hover = get_hover(m)
 		selection = hover
 		for s in selection
@@ -248,7 +247,7 @@ Dialog x ''
 
 
 	func mut on_left_button_up()
-		let m = get_window()!.get_mouse_position()
+		let m = get_event().mouse_position
 		if mode == Mode.CREATING_NEW_CABLE
 			for s in selection
 				for h in hover
@@ -265,7 +264,7 @@ Dialog x ''
 
 
 	func mut on_key_down()
-		let key = get_window()!.get_key_code()
+		let key = get_event().key_code
 		if key == hui.KEY_CONTROL + hui.KEY_Z
 			if graph_con.undoable()
 				graph_con.undo()
@@ -308,7 +307,7 @@ Dialog x ''
 	func mut on_drag_drop()
 		for w in get_window()
 			if w.drag.payload.match("add-node:*")
-				let m = w.get_mouse_position()
+				let m = get_event().mouse_position
 				var n = create_node(w.drag.payload[9:])
 				n.pos = from_screen(m)
 				graph_con.add_node(give(n))
@@ -350,7 +349,7 @@ Dialog x ''
 				hui.draw_text_layout_with_box(p, node_area(n).p00() + vec2(-10, -30), l, hui.theme.text_label, bg)
 
 
-		let m = get_window()!.get_mouse_position()
+		let m = get_event().mouse_position
 		if mode == Mode.SELECTING
 			let c = Color(0.1, 0.9, 0.1, 1)
 			p.set_color(c.with_alpha(0.2))
