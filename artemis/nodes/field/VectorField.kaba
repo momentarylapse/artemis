@@ -47,7 +47,7 @@ func f(p: vec3, t: f32) -> vec3
 	return {{formula()}}"
 
 				try
-					module = ctx!.create_module_for_source(source, "<temp>")!
+					module = ctx!.create_module_for_source(source, "<temp>.kaba")!
 					f = module!.match_function("f", vec3, [vec3, f32])!
 				except Error as e
 					error(str(e))

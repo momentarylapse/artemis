@@ -480,13 +480,13 @@ void PluginManager::import_kaba() {
 
 	const auto dir = package->directory;
 
-	auto m = kaba::default_context->_load_module_throw(dir | "artemis.kaba", false);
-	auto mdata = kaba::default_context->_load_module_throw(dir | "data.kaba", false);
-	auto mgrid = kaba::default_context->_load_module_throw(dir | "grid.kaba", false);
-	auto mfields = kaba::default_context->_load_module_throw(dir | "fields.kaba", false);
-	auto mgraph = kaba::default_context->_load_module_throw(dir | "graph.kaba", false);
-	auto mrender = kaba::default_context->_load_module_throw(dir | "render.kaba", false);
-	auto mplot = kaba::default_context->_load_module_throw(dir | "plot.kaba", false);
+	auto m = kaba::default_context->deprecated__load_module_throw(dir | "artemis.kaba", false);
+	auto mdata = kaba::default_context->deprecated__load_module_throw(dir | "data.kaba", false);
+	auto mgrid = kaba::default_context->deprecated__load_module_throw(dir | "grid.kaba", false);
+	auto mfields = kaba::default_context->deprecated__load_module_throw(dir | "fields.kaba", false);
+	auto mgraph = kaba::default_context->deprecated__load_module_throw(dir | "graph.kaba", false);
+	auto mrender = kaba::default_context->deprecated__load_module_throw(dir | "render.kaba", false);
+	auto mplot = kaba::default_context->deprecated__load_module_throw(dir | "plot.kaba", false);
 	import_component_class<data::Grid>(mgrid, "Grid");
 	import_component_class<data::RegularGrid>(mgrid, "RegularGrid");
 	import_component_class<data::ScalarField>(mfields, "ScalarField");

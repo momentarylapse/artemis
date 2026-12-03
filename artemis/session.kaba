@@ -85,7 +85,7 @@ class extern ArtemisWindow extends hui.Window as obs.Node
 		super.__init__("artemis", 1024, 768)
 		set_maximized(true)
 		session := s
-		session.coding_session = new coding.CodingSession()
+		session.coding_session = new coding.Session()
 
 		from_source("
 Window x 'x' padding=0
@@ -267,7 +267,7 @@ class extern Session
 	var texture_manager: yrenderer.TextureManager*
 	var material_manager: yrenderer.MaterialManager*
 	var drawing_helper: DrawingHelper&
-	var coding_session: owned![coding.CodingSession]
+	var coding_session: owned![coding.Session]
 	var win: ArtemisWindow&
 #	var promise_started: promise[Session]
 	var promise_started: promise[void]
