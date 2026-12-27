@@ -344,7 +344,7 @@ Dialog x ''
 
 		for n in graph.nodes
 			if n._state == NodeState.ERROR
-				let l = hui.TextLayout.from_format_string(p, "<b>Error:</b> {{n.error_message}}")
+				let l = hui.TextLayout.from_format_string("<b>Error:</b> {{n.error_message}}", ui_scale=p.ui_scale)
 				let bg = Color.mix(Color(0.7, 0.2, 0.2, 1), hui.theme.background_low, 0.3)
 				hui.draw_text_layout_with_box(p, node_area(n).p00() + vec2(-10, -30), l, hui.theme.text_label, bg)
 
@@ -380,7 +380,7 @@ Dialog x ''
 				HoverType.NODE =>     node_description(h.node)
 
 		if tip != ""
-			let l = hui.TextLayout.from_format_string(p, tip)
+			let l = hui.TextLayout.from_format_string(tip, ui_scale=p.ui_scale)
 #			let fg = hui.theme.text_label
 #			let bg = hui.theme.background_button
 			hui.draw_text_layout_with_box(p, m + vec2(-10, 30), l, hui.theme.text_label, hui.theme.background_button)

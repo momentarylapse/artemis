@@ -219,7 +219,7 @@ Window x 'x' padding=0
 				text = "<b>ERROR</b>: {{m.text}}"
 			else if m.type == Session.Message.Type.WARNING
 				bg = Color(0.5, 0.3, 0, 1)
-			let l = hui.TextLayout.from_format_string(p, text, wash_f32(&hui.theme.font_size) * 1.5)
+			let l = hui.TextLayout.from_format_string(text, wash_f32(&hui.theme.font_size) * 1.5, p.ui_scale)
 			hui.draw_text_layout_with_box(p, p.area().center() + vec2(-l.box.width()/2, 30.0*f32(i)), l, fg, bg, 14, 10)
 
 		draw_post(p)
