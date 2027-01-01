@@ -78,7 +78,6 @@ func node_description(n: Node) -> string
 class GraphEditor extends hui.Panel as obs.Node
 	var out_info = obs.XSource[string](&self, &ind, "info")
 	var out_error = obs.XSource[string](&self, &ind, "error")
-	var out_show_code_editor = obs.Source(&self, &ind, "show-code-editor")
 	var graph: Graph&
 	var graph_con: GraphController&
 	var channel: i32
@@ -134,7 +133,6 @@ Dialog x ''
 				Button view-move 'M' 'tooltip=Drag button to scroll view' image=rf-translate height=50 width=50 padding=7 noexpandx ignorefocus
 				Label ? '' ignorehover expandx
 				Button add-node '+' 'tooltip=Add node from list' height=50 width=50 padding=7 noexpandx ignorefocus
-				Button show-code-editor 'E' 'tooltip=Open code editor' height=50 width=50 padding=7 noexpandx ignorefocus
 			---|
 			Grid ? ''
 				Label ? '' ignorehover expandy
@@ -156,8 +154,6 @@ Dialog x ''
 		event_x("graph", "hui:key-down", on_key_down)
 		event_x("graph", "hui:drag-drop", on_drag_drop)
 		event("add-node", open_node_list_panel)
-
-		event("show-code-editor", func() out_show_code_editor())
 
 
 	func mut on_view_move_mouse_move()

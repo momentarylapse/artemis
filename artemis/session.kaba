@@ -90,22 +90,17 @@ class extern ArtemisWindow extends hui.Window as obs.Node
 		from_source("
 Window x 'x' padding=0
 	Overlay ? ''
-		Grid main-grid '' spacing=0
-			Grid left-grid '' spacing=0
+		Paned main-grid ''
+			Paned left-grid '' vertical
 				.
-				---|
-				Overlay code-editor-panel '' visible=no greedfactory=0.4
-					Grid code-editor-grid ''
+				Overlay code-editor-panel '' greed.y=0.12
+					Grid code-editor-grid '' expandy
 					Grid overlay-code-grid '' margin=25
-						Grid ? ''
-							Label ? '' ignorehover expandx
-							Button close-code-editor 'X' tooltip='Close editor' noexpandx
+						Label ? '' ignorehover fill
 						---|
-						Label ? '' ignorehover expandy
-						---|
-						Grid overlay-button-grid-code-bottom '' spacing=20
+						Grid overlay-button-grid-code-bottom '' spacing=20 right bottom
 							Button code-run 'Run' image=media-playback-start-symbolic height=50 width=50 padding=7 ignorefocus
-			Overlay ? '' width=400 greedfactorx=1.6 expandx
+			Overlay ? '' width=400 greed.x=2.0 expandx
 				Grid canvas-grid '' grabfocus
 				DrawingArea canvas-overlay '' ignorehover expandx
 				Grid overlay-main-grid '' margin=25
@@ -127,7 +122,6 @@ Window x 'x' padding=0
 
 		graph_editor.out_info >> create_data_sink[string](func(s: string) session.info(s))
 		graph_editor.out_error >> create_data_sink[string](func(s: string) session.error(s))
-		graph_editor.out_show_code_editor >> create_sink(func() set_visible("code-editor-panel", true))
 
 		code_editor = new CodeEditor(session.coding_session, plugin_directory())
 		embed("code-editor-grid", 0, 0, code_editor)
