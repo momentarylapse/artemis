@@ -29,7 +29,7 @@ func wash_f32(p: f32&) -> f32
 
 
 class DrawingHelper
-	func draw_mesh(params: yrenderer.RenderParams, rvd: yrenderer.RenderViewData, matrix: mat4, vb: gfx.VertexBuffer, material: yrenderer.Material, pass_no=0, vertex_module="default")
+	func draw_mesh(params: yrenderer.RenderParams, out rvd: yrenderer.RenderViewData, matrix: mat4, vb: gfx.VertexBuffer, material: yrenderer.Material, pass_no=0, vertex_module="default")
 		var shader = rvd.get_shader(&material, pass_no, vertex_module, "")
 		var rd = rvd.start(params, matrix, shader, &material, pass_no, gfx.PrimitiveTopology.TRIANGLES, &vb)
 		rd.draw_triangles(params, &vb)

@@ -196,6 +196,7 @@ add_library(moduleartemis SHARED
 	src/lib/dataflow/Type.cpp
 	src/lib/doc/chunked.cpp
 	src/lib/doc/xml.cpp
+	src/lib/history/_kaba_export.cpp
 	src/lib/history/Action.cpp
 	src/lib/history/ActionGroup.cpp
 	src/lib/history/ActionManager.cpp
